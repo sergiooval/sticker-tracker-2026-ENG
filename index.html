@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#006341" />
+  <title>Sticker Tracker 2026</title>
+  <link rel="manifest" href="./manifest.json?v=english-1001" />
+  <link rel="apple-touch-icon" href="./assets/icon-180.png?v=english-1001" />
+  <link rel="icon" href="./assets/icon-192.png?v=english-1001" />
+  <link rel="stylesheet" href="./styles.css?v=english-1001" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <img src="./assets/logo.png?v=english-1001" alt="Sticker Tracker 2026" class="logo" />
+      <div>
+        <h1>Sticker Tracker 2026</h1>
+        <p class="subtitle">Quickly track collected, missing, and duplicate stickers.</p>
+      </div>
+    </header>
+
+    <section class="stats">
+      <article class="stat"><strong id="ownedCount">0</strong><span>Collected</span></article>
+      <article class="stat"><strong id="missingCount">0</strong><span>Missing</span></article>
+      <article class="stat"><strong id="dupCount">0</strong><span>Duplicates</span></article>
+      <article class="stat"><strong id="progressPct">0%</strong><span>Progress</span></article>
+    </section>
+
+    <section class="camera-box">
+      <div>
+        <h2>Camera mode</h2>
+        <p>Take a photo of an album page and use it as a reference while marking your stickers.</p>
+      </div>
+      <label class="primary camera-label">Open camera
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+      </label>
+    </section>
+
+    <section id="photoPanel" class="photo-panel hidden">
+      <img id="previewImage" alt="Album page preview" />
+      <button id="closePhoto" class="danger">Close photo</button>
+    </section>
+
+    <section class="controls">
+      <input id="search" type="search" placeholder="Search team or code: ARG, Mexico, FWC..." />
+      <select id="statusFilter">
+        <option value="all">All</option>
+        <option value="missing">Missing</option>
+        <option value="owned">Collected</option>
+        <option value="dup">Duplicates</option>
+      </select>
+    </section>
+
+    <section id="teams" class="teams-grid"></section>
+  </div>
+
+  <div class="bottom-actions">
+    <button id="exportBtn" class="primary">Export progress</button>
+    <label class="primary import-label">Import backup
+      <input id="importInput" type="file" accept="application/json" hidden />
+    </label>
+    <button id="resetBtn" class="danger">Reset</button>
+  </div>
+
+  <script src="./data.js?v=english-1001"></script>
+  <script src="./app.js?v=english-1001"></script>
+</body>
+</html>
